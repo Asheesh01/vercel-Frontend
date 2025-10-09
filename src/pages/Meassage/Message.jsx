@@ -42,7 +42,7 @@ export default function Message() {
   const fetchMessages = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:5000/api/message/${activeConID}`,
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/message/${activeConID}`,
         { withCredentials: true }
       );
       setMeesages(res.data.message);
@@ -61,7 +61,7 @@ export default function Message() {
   const fetchConversationonLoad = async () => {
     try {
       const res = await axios.get(
-        'http://localhost:5000/api/conversation/get-conversation',
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/conversation/get-conversatio`,
         { withCredentials: true }
       );
       setConversation(res.data.conversastion);
@@ -119,7 +119,7 @@ export default function Message() {
 
     try {
       const res = await axios.post(
-        `http://localhost:5000/api/message`,
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/message`,
         {
           conversation: activeConID,
           message: messagetext,
@@ -158,7 +158,7 @@ export default function Message() {
   const handleDeleteMessage = async (messageId) => {
     try {
       await axios.delete(
-        `http://localhost:5000/api/message/${messageId}`,
+        `${import.meta.env.VITE_APP_BACKEND_URL}/api/message/${messageId}`,
         { withCredentials: true }
       );
 
