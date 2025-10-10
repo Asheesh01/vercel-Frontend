@@ -37,7 +37,7 @@ function App() {
 
         <Route path='/Login' element={isLogin ? <Navigate to={'/feed'} /> : <Login changeLoginValue={changeLoginValue} />} />
 
-        <Route path='feed' element={isLogin ? <Feeds /> : <Navigate to={'/Login'} />} />
+        <Route path='/feed' element={isLogin ? <Feeds /> : <Navigate to={'/Login'} />} />
 
         <Route path='/mynetwork' element={isLogin ? <MyNetwork /> : <Navigate to={'/Login'} />} />
 
